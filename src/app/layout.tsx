@@ -16,7 +16,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className="h-screen flex flex-col">
+      <body className="h-screen flex flex-col max-w-6xl mx-auto">
         <PageHeader />
         <PageWrapper>{children}</PageWrapper>
       </body>

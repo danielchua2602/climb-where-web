@@ -42,12 +42,12 @@ const MOCK_GYMS = [
 
 const Home = () => {
   return (
-    <div className="h-full flex flex-col lg:flex-row gap-4 p-4 justify-center items-start">
-      <section className="flex-1 flex flex-col gap-4 w-full lg:max-w-lg">
+    <div className="grid grid-cols-1 md:grid-cols-5 gap-4">
+      <section className="flex flex-col gap-4 md:col-span-2">
         <GymMap />
         <GymFilter />
       </section>
-      <section className="flex-1 flex flex-col min-h-0 w-full lg:max-w-lg">
+      <section className="md:col-span-3">
         <h2 className="text-xl font-semibold mb-4 flex-shrink-0">Climbing Gyms ({MOCK_GYMS.length})</h2>
         <div className="flex-1 space-y-4 pr-2 max-h-96 lg:max-h-none">
           {MOCK_GYMS.map((gym) => (

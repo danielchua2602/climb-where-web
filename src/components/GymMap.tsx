@@ -15,7 +15,7 @@ const GymMap = () => {
         maxBounds={[103.59, 1.234, 104.04, 1.4804]}
         mapStyle="https://www.onemap.gov.sg/maps/json/raster/mbstyle/GreyLite.json"
       />
-      <div className="flex absolute bottom-2 left-2 items-center bg-white bg-opacity-80 px-2 py-1 rounded-md text-xs">
+      <div className="flex absolute bottom-2 left-2 items-center bg-white bg-opacity-80 px-2 py-1 rounded-xl text-xs">
         <img src="https://www.onemap.gov.sg/web-assets/images/logo/om_logo.png" className="h-[20px] w-[20px]" />
         &nbsp;
         <a href="https://www.onemap.gov.sg/" target="_blank" rel="noopener noreferrer">
