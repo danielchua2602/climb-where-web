@@ -3,11 +3,7 @@ interface PageWrapperProps {
 }
 
 const PageWrapper: React.FC<PageWrapperProps> = ({ children }) => {
-  return (
-    <main className="flex justify-center">
-      <div className="w-full px-4 py-8">{children}</div>
-    </main>
-  );
+  return <main className="flex flex-1 flex-col px-6 py-6">{children}</main>;
 };
 
 export default PageWrapper;

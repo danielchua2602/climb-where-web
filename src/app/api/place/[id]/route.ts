@@ -1,10 +1,13 @@
-import { NextRequest, NextResponse } from "next/server";
+import { type NextRequest, NextResponse } from "next/server";
 
 interface PlaceParams {
   id: string;
 }
 
-export async function GET(request: NextRequest, { params }: { params: PlaceParams }) {
+export async function GET(
+  _request: NextRequest,
+  { params }: { params: PlaceParams },
+) {
   try {
     const { id } = params;
 
@@ -34,11 +37,17 @@ export async function GET(request: NextRequest, { params }: { params: PlaceParam
     return NextResponse.json(mockGymData);
   } catch (error) {
     console.error("Error fetching place data:", error);
-    return NextResponse.json({ error: "Failed to fetch place data" }, { status: 500 });
+    return NextResponse.json(
+      { error: "Failed to fetch place data" },
+      { status: 500 },
+    );
   }
 }
 
-export async function POST(request: NextRequest, { params }: { params: PlaceParams }) {
+export async function POST(
+  request: NextRequest,
+  { params }: { params: PlaceParams },
+) {
   try {
     const { id } = params;
     const body = await request.json();
@@ -52,6 +61,9 @@ export async function POST(request: NextRequest, { params }: { params: PlacePara
     });
   } catch (error) {
     console.error("Error updating place data:", error);
-    return NextResponse.json({ error: "Failed to update place data" }, { status: 500 });
+    return NextResponse.json(
+      { error: "Failed to update place data" },
+      { status: 500 },
+    );
   }
 }

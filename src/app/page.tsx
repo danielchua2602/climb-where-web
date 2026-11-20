@@ -1,60 +1,38 @@
 "use client";
 
-import GymCard from "@/components/GymCard";
-import GymMap from "@/components/GymMap";
-import GymFilter from "@/components/GymFilter";
+import GymCard from "@/components/gym/GymCard";
+import GymFilter from "@/components/gym/GymFilter";
+import GymMap from "@/components/gym/GymMap";
+import type { Gym } from "@/types/gym";
 
-const MOCK_GYMS = [
+const MOCK_GYMS: Gym[] = [
   {
     id: "1",
-    name: "Boulder Movement Tai Seng",
-    address: "100 Peck Seah Street, Singapore 079333",
-    rating: 4.6,
-    lat: 1.337,
-    lng: 103.8887,
-    distance: 2.3,
-    features: ["Bouldering", "Top Rope", "Auto Belay", "Cafe", "Gear Rental"],
-    image: "/gym-placeholder.jpg",
+    name: "Fit Bloc",
+    logo: "/icons/fitbloc-logo-32x32.png",
+    address: "87 Science Park Dr, #03-02 The Oasis, Singapore 118260",
+    website: "https://fitbloc.com/",
+    lat: 1.2881031053822485,
+    lng: 103.79046457790966,
+    rating: 4.7,
   },
   {
     id: "2",
-    name: "Onsight Climbing Gym",
-    address: "100E Pasir Ris Central, Singapore 519908",
-    rating: 4.4,
-    lat: 1.3728,
-    lng: 103.9492,
-    distance: 5.7,
-    features: ["Bouldering", "Lead Climbing", "Kids Area", "Shower Facilities"],
-    image: "/gym-placeholder.jpg",
-  },
-  {
-    id: "3",
-    name: "Climb Central",
-    address: "511 Serangoon Road, Singapore 218154",
-    rating: 4.5,
-    lat: 1.3048,
-    lng: 103.8318,
-    distance: 1.8,
-    features: ["Bouldering", "Top Rope", "Lead Climbing", "Yoga Classes", "Cafe"],
-    image: "/gym-placeholder.jpg",
+    name: "Boulder+",
+    logo: "/icons/boulder-plus.png",
+    address: "48 Boon Lay Wy, #04-01 THE CHEVRONS, Singapore 609961",
+    website: "https://boulderplusclimbing.com/",
+    lat: 1.33978825010739,
+    lng: 103.75000136612199,
+    rating: 4.7,
   },
 ];
 
 const Home = () => {
   return (
-    <div className="grid grid-cols-1 md:grid-cols-5 gap-4">
-      <section className="flex flex-col gap-4 md:col-span-2">
-        <GymMap />
-        <GymFilter />
-      </section>
-      <section className="md:col-span-3">
-        <h2 className="text-xl font-semibold mb-4 flex-shrink-0">Climbing Gyms ({MOCK_GYMS.length})</h2>
-        <div className="flex-1 space-y-4 pr-2 max-h-96 lg:max-h-none">
-          {MOCK_GYMS.map((gym) => (
-            <GymCard key={gym.id} gym={gym} />
-          ))}
-        </div>
-      </section>
+    <div className="flex flex-1 flex-col gap-4">
+      <GymFilter />
+      {/* <GymMap gymList={MOCK_GYMS} /> */}
     </div>
   );
 };

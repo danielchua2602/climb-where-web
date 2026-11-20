@@ -1,7 +1,8 @@
 // Google Places API helpers for climbing gym data
 // Documentation: https://developers.google.com/maps/documentation/places/web-service
 
-const GOOGLE_PLACES_API_KEY = process.env.NEXT_PUBLIC_GOOGLE_PLACES_API_KEY || "";
+const GOOGLE_PLACES_API_KEY =
+  process.env.NEXT_PUBLIC_GOOGLE_PLACES_API_KEY || "";
 const PLACES_BASE_URL = "https://maps.googleapis.com/maps/api/place";
 
 export interface GooglePlacePhoto {
@@ -72,7 +73,7 @@ export interface GooglePlaceSearchResult {
 export async function searchClimbingGyms(
   lat: number,
   lng: number,
-  radius: number = 10000 // 10km radius
+  radius: number = 10000, // 10km radius
 ): Promise<GooglePlaceSearchResult[]> {
   try {
     const params = new URLSearchParams({
@@ -83,7 +84,9 @@ export async function searchClimbingGyms(
       key: GOOGLE_PLACES_API_KEY,
     });
 
-    const response = await fetch(`${PLACES_BASE_URL}/nearbysearch/json?${params}`);
+    const response = await fetch(
+      `${PLACES_BASE_URL}/nearbysearch/json?${params}`,
+    );
 
     if (!response.ok) {
       throw new Error(`Google Places API error: ${response.status}`);
@@ -105,7 +108,9 @@ export async function searchClimbingGyms(
 /**
  * Get detailed information about a specific place
  */
-export async function getPlaceDetails(placeId: string): Promise<GooglePlaceDetails | null> {
+export async function getPlaceDetails(
+  placeId: string,
+): Promise<GooglePlaceDetails | null> {
   try {
     const fields = [
       "place_id",
@@ -151,7 +156,11 @@ export async function getPlaceDetails(placeId: string): Promise<GooglePlaceDetai
 /**
  * Get photo URL from photo reference
  */
-export function getPhotoUrl(photoReference: string, maxWidth: number = 400, maxHeight?: number): string {
+export function getPhotoUrl(
+  photoReference: string,
+  maxWidth: number = 400,
+  maxHeight?: number,
+): string {
   const params = new URLSearchParams({
     photo_reference: photoReference,
     maxwidth: maxWidth.toString(),
@@ -171,7 +180,7 @@ export function getPhotoUrl(photoReference: string, maxWidth: number = 400, maxH
 export async function searchPlacesByText(
   query: string,
   location?: { lat: number; lng: number },
-  radius?: number
+  radius?: number,
 ): Promise<GooglePlaceSearchResult[]> {
   try {
     const params = new URLSearchParams({
@@ -187,7 +196,9 @@ export async function searchPlacesByText(
       params.append("radius", radius.toString());
     }
 
-    const response = await fetch(`${PLACES_BASE_URL}/textsearch/json?${params}`);
+    const response = await fetch(
+      `${PLACES_BASE_URL}/textsearch/json?${params}`,
+    );
 
     if (!response.ok) {
       throw new Error(`Google Places API error: ${response.status}`);
@@ -216,7 +227,9 @@ export function isGooglePlacesConfigured(): boolean {
 /**
  * Extract climbing-related features from place types and other data
  */
-export function extractClimbingFeatures(place: GooglePlaceDetails | GooglePlaceSearchResult): string[] {
+export function extractClimbingFeatures(
+  place: GooglePlaceDetails | GooglePlaceSearchResult,
+): string[] {
   const features: string[] = [];
 
   // Based on place types
@@ -229,7 +242,8 @@ export function extractClimbingFeatures(place: GooglePlaceDetails | GooglePlaceS
   if (name.includes("climb")) features.push("Climbing Wall");
   if (name.includes("rope")) features.push("Rope Climbing");
   if (name.includes("auto belay")) features.push("Auto Belay");
-  if (name.includes("kid") || name.includes("child")) features.push("Kids Area");
+  if (name.includes("kid") || name.includes("child"))
+    features.push("Kids Area");
   if (name.includes("cafe") || name.includes("coffee")) features.push("Cafe");
 
   // Default features for climbing gyms
@@ -264,7 +278,9 @@ export class RateLimiter {
     const now = Date.now();
 
     // Remove old requests outside time window
-    this.requests = this.requests.filter((time) => now - time < this.timeWindow);
+    this.requests = this.requests.filter(
+      (time) => now - time < this.timeWindow,
+    );
 
     if (this.requests.length >= this.maxRequests) {
       return false;

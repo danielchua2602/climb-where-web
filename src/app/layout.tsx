@@ -3,6 +3,7 @@ import "../styles/globals.css";
 import PageHeader from "@/components/layout/PageHeader";
 import PageWrapper from "@/components/layout/PageWrapper";
 import "maplibre-gl/dist/maplibre-gl.css";
+import Providers from "./providers";
 
 export const metadata: Metadata = {
   title: "Create Next App",
@@ -16,9 +17,13 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className="h-screen flex flex-col max-w-6xl mx-auto">
-        <PageHeader />
-        <PageWrapper>{children}</PageWrapper>
+      <body className="h-screen">
+        <div className="mx-auto flex h-full max-w-7xl flex-col">
+          <Providers>
+            <PageHeader />
+            <PageWrapper>{children}</PageWrapper>
+          </Providers>
+        </div>
       </body>
     </html>
   );

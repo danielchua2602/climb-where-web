@@ -1,8 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import Link from "next/link";
 
 interface GymDetailPageProps {
   params: {
@@ -21,13 +21,13 @@ export default function GymDetailPage({ params }: GymDetailPageProps) {
             ← Back to Gyms
           </Button>
         </Link>
-        <h1 className="text-3xl font-bold">Gym Details</h1>
+        <h1 className="font-bold text-3xl">Gym Details</h1>
         <p className="text-muted-foreground">Gym ID: {id}</p>
       </div>
 
       <div className="grid gap-6 md:grid-cols-2">
         <Card className="p-6">
-          <h2 className="text-xl font-semibold mb-4">Gym Information</h2>
+          <h2 className="mb-4 font-semibold text-xl">Gym Information</h2>
           <div className="space-y-2">
             <p>
               <strong>Name:</strong> Loading...
@@ -45,7 +45,7 @@ export default function GymDetailPage({ params }: GymDetailPageProps) {
         </Card>
 
         <Card className="p-6">
-          <h2 className="text-xl font-semibold mb-4">Features</h2>
+          <h2 className="mb-4 font-semibold text-xl">Features</h2>
           <div className="space-y-2">
             <p>Loading gym features...</p>
           </div>
@@ -53,8 +53,8 @@ export default function GymDetailPage({ params }: GymDetailPageProps) {
       </div>
 
       <Card className="mt-6 p-6">
-        <h2 className="text-xl font-semibold mb-4">Map</h2>
-        <div className="bg-muted h-64 rounded-lg flex items-center justify-center">
+        <h2 className="mb-4 font-semibold text-xl">Map</h2>
+        <div className="flex h-64 items-center justify-center rounded-lg bg-muted">
           <p className="text-muted-foreground">Map will be rendered here</p>
         </div>
       </Card>
